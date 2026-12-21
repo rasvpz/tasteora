@@ -53,4 +53,6 @@ Do not use production credentials in local files or commit secrets. A PostgreSQL
 
 `.github/workflows/ci.yml` runs for pull requests and pushes to `main`. It installs from the lockfile, validates and generates the Prisma client, runs ESLint and TypeScript checks, and builds the static site. Successful pushes to `main` deploy the `out` directory to GitHub Pages. Pull requests run validation and build but do not deploy.
 
+For the first deployment, set the repository's Pages source to **GitHub Actions** in **Settings → Pages → Build and deployment → Source**.
+
 The production build uses the `/tasteora` base path for the project URL: https://rasvpz.github.io/tasteora/.
