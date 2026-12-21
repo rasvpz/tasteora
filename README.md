@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TASTORA
 
-## Getting Started
+TASTORA is a Next.js and TypeScript restaurant ordering and operations platform in active development.
 
-First, run the development server:
+## Current foundation
 
-```bash
+- Branded, responsive customer landing page and menu.
+- Menu category filters and an interactive in-memory bag with quantity controls.
+- PostgreSQL data model for products, customers, orders, payments, family packages, staff roles, discounts, testimonials, settings, and audit history.
+- GitHub Actions CI for linting, type checking, Prisma schema validation, and a production build.
+
+The menu is sample content. Cart contents are kept in browser memory only. Checkout, payment processing, POS, kitchen display, authentication, and family parcel persistence are not connected yet.
+
+## Requirements
+
+- Node.js 22.18 or newer
+- npm
+- PostgreSQL for database-backed features
+
+## Local development
+
+```powershell
+Copy-Item .env.example .env
+npm ci
+npm run db:generate
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`npm run dev`, `npm run build`, and Prisma commands read `DATABASE_URL` from `.env`. The example value is for a local PostgreSQL database; change it to your own connection string before running migrations or connecting the application.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Quality checks
 
-## Learn More
+```powershell
+npm run lint
+npm run typecheck
+npm run db:validate
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Database
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The initial Prisma schema lives in `prisma/schema.prisma`. After configuring a PostgreSQL database, create and apply the first migration with:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```powershell
+npx prisma migrate dev --name init
+```
 
-## Deploy on Vercel
+Do not use production credentials in local files or commit secrets. Set production environment variables through the hosting provider when a deployment target is selected.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## CI
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`.github/workflows/ci.yml` runs for pull requests and pushes to `main`. It installs from the lockfile, validates the Prisma schema, runs ESLint and TypeScript checks, and builds the application. This repository currently has CI only; deployment is intentionally not configured until a hosting provider is chosen.
