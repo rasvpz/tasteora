@@ -7,9 +7,9 @@ TASTORA is a Next.js and TypeScript restaurant ordering and operations platform 
 - Branded, responsive customer landing page and menu.
 - Menu category filters and an interactive in-memory bag with quantity controls.
 - PostgreSQL data model for products, customers, orders, payments, family packages, staff roles, discounts, testimonials, settings, and audit history.
-- GitHub Actions CI for linting, type checking, Prisma schema validation, and a production build.
+- GitHub Actions CI and deployment to GitHub Pages.
 
-The menu is sample content. Cart contents are kept in browser memory only. Checkout, payment processing, POS, kitchen display, authentication, and family parcel persistence are not connected yet.
+The menu is sample content. Cart contents are kept in browser memory only. Checkout, payment processing, POS, kitchen display, authentication, and family parcel persistence are not connected yet. GitHub Pages only hosts the static website; the Prisma schema is not connected to a running database or backend.
 
 ## Requirements
 
@@ -39,16 +39,18 @@ npm run db:validate
 npm run build
 ```
 
-## Database
+## Database and backend status
 
-The initial Prisma schema lives in `prisma/schema.prisma`. After configuring a PostgreSQL database, create and apply the first migration with:
+The initial Prisma schema lives in `prisma/schema.prisma`. The current app does not read or write database data, so it does not need a database to build or deploy. To enable persisted products, orders, and payments, add and deploy a backend with PostgreSQL first. Then create and apply the initial migration with:
 
 ```powershell
 npx prisma migrate dev --name init
 ```
 
-Do not use production credentials in local files or commit secrets. Set production environment variables through the hosting provider when a deployment target is selected.
+Do not use production credentials in local files or commit secrets. A PostgreSQL URL is used in CI only to validate the Prisma schema; GitHub Pages does not receive database credentials.
 
 ## CI
 
-`.github/workflows/ci.yml` runs for pull requests and pushes to `main`. It installs from the lockfile, validates the Prisma schema, runs ESLint and TypeScript checks, and builds the application. This repository currently has CI only; deployment is intentionally not configured until a hosting provider is chosen.
+`.github/workflows/ci.yml` runs for pull requests and pushes to `main`. It installs from the lockfile, validates and generates the Prisma client, runs ESLint and TypeScript checks, and builds the static site. Successful pushes to `main` deploy the `out` directory to GitHub Pages. Pull requests run validation and build but do not deploy.
+
+The production build uses the `/tasteora` base path for the project URL: https://rasvpz.github.io/tasteora/.

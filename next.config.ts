@@ -1,9 +1,11 @@
 import type { NextConfig } from "next";
 
+const basePath = process.env.GITHUB_ACTIONS ? "/tasteora" : "";
+
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  output: "export",
+  basePath,
+  trailingSlash: true,
   turbopack: {
     rules: {
       "*.css": {
