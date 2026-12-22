@@ -172,6 +172,24 @@ a {
   overflow: hidden;
   padding: 72px max(8vw, 26px);
   position: relative;
+  isolation: isolate;
+}
+
+.hero::before {
+  animation: hero-smoke-drift 12s ease-in-out infinite alternate;
+  background:
+    radial-gradient(ellipse 32% 30% at 13% 83%, rgba(238, 244, 238, 0.48), transparent 78%),
+    radial-gradient(ellipse 34% 26% at 39% 98%, rgba(238, 244, 238, 0.42), transparent 78%),
+    radial-gradient(ellipse 30% 26% at 67% 76%, rgba(239, 189, 69, 0.3), transparent 80%),
+    radial-gradient(ellipse 28% 34% at 91% 87%, rgba(238, 244, 238, 0.46), transparent 78%);
+  content: "";
+  filter: blur(16px);
+  inset: 0;
+  mix-blend-mode: screen;
+  opacity: 0.95;
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
 }
 
 .hero::after {
@@ -183,6 +201,7 @@ a {
   right: -210px;
   top: -225px;
   width: 530px;
+  z-index: 0;
 }
 
 .hero-copy {
@@ -321,6 +340,56 @@ a {
   letter-spacing: 0.13em;
   margin-top: 5px;
   text-transform: uppercase;
+}
+
+.cursor-smoke-layer {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: fixed;
+  z-index: 20;
+}
+
+.cursor-smoke {
+  animation: cursor-smoke-drift 1.4s ease-out forwards;
+  background: radial-gradient(
+    ellipse,
+    rgba(245, 248, 240, 0.52) 0%,
+    rgba(220, 229, 220, 0.3) 34%,
+    transparent 74%
+  );
+  border-radius: 50%;
+  filter: blur(6px);
+  height: 48px;
+  pointer-events: none;
+  position: absolute;
+  transform: translate(-50%, -40%) scale(0.45);
+  width: 48px;
+  will-change: opacity, transform;
+}
+
+@keyframes hero-smoke-drift {
+  from {
+    opacity: 0.78;
+    transform: translate3d(-3%, 2%, 0) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(3%, -2%, 0) scale(1.04);
+  }
+}
+
+@keyframes cursor-smoke-drift {
+  from {
+    opacity: 0.62;
+    transform: translate(-50%, -40%) scale(0.45);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(-50%, -140%) scale(2.5) rotate(24deg);
+  }
 }
 
 .highlights {
@@ -931,5 +1000,14 @@ a {
   *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .hero::before,
+  .cursor-smoke {
+    animation: none;
+  }
+
+  .cursor-smoke {
+    display: none;
   }
 }

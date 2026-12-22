@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 type Category = "Traditional" | "Biriyani" | "Mashwayi";
 
@@ -19,6 +19,59 @@ type CartLine = {
   item: MenuItem;
   quantity: number;
 };
+
+type SmokeParticle = {
+  id: number;
+  x: number;
+  y: number;
+};
+
+function CursorSmoke() {
+  const [particles, setParticles] = useState<SmokeParticle[]>([]);
+  const lastParticleAt = useRef(0);
+  const nextParticleId = useRef(0);
+
+  useEffect(() => {
+    const hasFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!hasFinePointer || prefersReducedMotion) {
+      return;
+    }
+
+    function handlePointerMove(event: PointerEvent) {
+      const now = performance.now();
+      if (event.pointerType !== "mouse" || now - lastParticleAt.current < 75) {
+        return;
+      }
+
+      lastParticleAt.current = now;
+      nextParticleId.current += 1;
+      setParticles((current) => [
+        ...current.slice(-11),
+        { id: nextParticleId.current, x: event.clientX, y: event.clientY },
+      ]);
+    }
+
+    window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    return () => window.removeEventListener("pointermove", handlePointerMove);
+  }, []);
+
+  return (
+    <div className="cursor-smoke-layer" aria-hidden="true">
+      {particles.map((particle) => (
+        <span
+          className="cursor-smoke"
+          key={particle.id}
+          onAnimationEnd={() =>
+            setParticles((current) => current.filter(({ id }) => id !== particle.id))
+          }
+          style={{ left: particle.x, top: particle.y }}
+        />
+      ))}
+    </div>
+  );
+}
 
 const menu: MenuItem[] = [
   {
@@ -249,6 +302,7 @@ export function OrderMenu() {
 
   return (
     <>
+      <CursorSmoke />
       <header className="site-header">
         <a className="brand" href="#home" aria-label="TASTORA home">
           <span className="brand-mark" aria-hidden="true">
