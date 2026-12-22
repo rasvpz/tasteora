@@ -148,19 +148,20 @@ a {
   background: var(--forest);
   color: white;
   gap: 9px;
-  padding: 12px 18px;
+  padding: 8px 18px;
 }
 
-.bag-count {
-  align-items: center;
-  background: var(--gold);
-  border-radius: 50%;
-  color: var(--forest);
-  display: inline-flex;
-  font-size: 10px;
-  height: 20px;
-  justify-content: center;
-  width: 20px;
+.bag-button > .bag-count {
+  align-items: center !important;
+  background: var(--gold) !important;
+  border-radius: 50% !important;
+  color: var(--forest) !important;
+  display: inline-flex !important;
+  font-size: 20px !important;
+  line-height: 1;
+  height: 30px !important;
+  justify-content: center !important;
+  width: 32px !important;
 }
 
 .hero {
@@ -878,7 +879,7 @@ a {
 
   .bag-button {
     font-size: 10px;
-    padding: 9px 12px;
+    padding: 6px 12px;
   }
 
   .hero {
