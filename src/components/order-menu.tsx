@@ -220,10 +220,25 @@ export function OrderMenu() {
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => {
         const mapLink = `https://maps.google.com/?q=${coords.latitude},${coords.longitude}`;
-        const message = `Hi TASTORA, here is my current location: ${mapLink}`;
+        const orderLines = cart.map(
+          ({ item, quantity }) =>
+            `${quantity} x ${item.name} - ${currency.format(item.price * quantity)}`,
+        );
+        const message =
+          cart.length > 0
+            ? [
+                "Hi TASTORA, I'd like to place this order:",
+                ...orderLines,
+                `Subtotal: ${currency.format(subtotal)}`,
+                `My current location: ${mapLink}`,
+                "Please confirm availability and the final total. This is an order request, not a confirmed or paid order.",
+              ].join("\n")
+            : `Hi TASTORA, here is my current location: ${mapLink}`;
         whatsappWindow.location.href = `https://wa.me/${whatsappPhone}?text=${encodeURIComponent(message)}`;
         setIsSharingLocation(false);
-        setLocationMessage("WhatsApp is ready with your map link. Tap Send there to share it.");
+        setLocationMessage(
+          "WhatsApp is ready with your order and map link. Review it and tap Send there.",
+        );
       },
       (error) => {
         whatsappWindow.close();
@@ -540,7 +555,7 @@ export function OrderMenu() {
                 role={locationMessage ? "status" : undefined}
               >
                 {locationMessage ||
-                  "WhatsApp will open with a map link. Review it and tap Send to share."}
+                  "WhatsApp opens with your bag and a map link. Review the message and tap Send."}
               </p>
               <button className="button-primary" type="button" disabled>
                 Online ordering coming soon

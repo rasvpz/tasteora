@@ -6,7 +6,7 @@ TASTORA is a Next.js and TypeScript restaurant ordering and operations platform 
 
 - Branded, responsive customer landing page and menu.
 - Menu category filters and an interactive in-memory bag with quantity controls.
-- Consent-based location sharing opens WhatsApp with a Google Maps link ready for the customer to send.
+- Consent-based WhatsApp sharing opens a customer-reviewed message with the bag contents, subtotal, and Google Maps location link.
 - PostgreSQL data model for products, customers, orders, payments, family packages, staff roles, discounts, testimonials, settings, and audit history.
 - GitHub Actions CI and deployment to GitHub Pages.
 
