@@ -172,16 +172,15 @@ a {
   overflow: hidden;
   padding: 72px max(8vw, 26px);
   position: relative;
-  isolation: isolate;
 }
 
 .hero::before {
   animation: hero-smoke-drift 12s ease-in-out infinite alternate;
   background:
-    radial-gradient(ellipse 32% 30% at 13% 83%, rgba(238, 244, 238, 0.48), transparent 78%),
-    radial-gradient(ellipse 34% 26% at 39% 98%, rgba(238, 244, 238, 0.42), transparent 78%),
-    radial-gradient(ellipse 30% 26% at 67% 76%, rgba(239, 189, 69, 0.3), transparent 80%),
-    radial-gradient(ellipse 28% 34% at 91% 87%, rgba(238, 244, 238, 0.46), transparent 78%);
+    radial-gradient(ellipse 34% 24% at 10% 100%, rgba(227, 235, 227, 0.42), transparent 78%),
+    radial-gradient(ellipse 32% 28% at 34% 82%, rgba(227, 235, 227, 0.34), transparent 78%),
+    radial-gradient(ellipse 28% 22% at 64% 91%, rgba(239, 189, 69, 0.24), transparent 80%),
+    radial-gradient(ellipse 26% 32% at 91% 80%, rgba(227, 235, 227, 0.36), transparent 78%);
   content: "";
   filter: blur(16px);
   inset: 0;
@@ -370,13 +369,13 @@ a {
 
 @keyframes hero-smoke-drift {
   from {
-    opacity: 0.78;
-    transform: translate3d(-3%, 2%, 0) scale(0.96);
+    opacity: 0.62;
+    transform: translate3d(-2.5%, 2%, 0) scale(0.96);
   }
 
   to {
     opacity: 1;
-    transform: translate3d(3%, -2%, 0) scale(1.04);
+    transform: translate3d(2.5%, -2%, 0) scale(1.04);
   }
 }
 

@@ -1,6 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import chickenBiriyaniImage from "../images/chickenBiriyani.jpeg";
+import idlyImage from "../images/idly.jpeg";
+import puttuImage from "../images/puttu.jpeg";
+import vellappamImage from "../images/vellappam.jpeg";
 
 type Category = "Traditional" | "Biriyani" | "Mashwayi";
 
@@ -93,8 +97,7 @@ const menu: MenuItem[] = [
     price: 90,
     prepTime: 14,
     vegetarian: true,
-    image:
-      "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=80",
+    image: idlyImage.src,
   },
   {
     id: "puttu",
@@ -104,8 +107,7 @@ const menu: MenuItem[] = [
     price: 75,
     prepTime: 15,
     vegetarian: true,
-    image:
-      "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80",
+    image: puttuImage.src,
   },
   {
     id: "vellayappam",
@@ -115,8 +117,7 @@ const menu: MenuItem[] = [
     price: 80,
     prepTime: 15,
     vegetarian: true,
-    image:
-      "https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=900&q=80",
+    image: vellappamImage.src,
   },
   {
     id: "beef-biriyani",
@@ -148,8 +149,7 @@ const menu: MenuItem[] = [
     price: 220,
     prepTime: 22,
     vegetarian: false,
-    image:
-      "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=900&q=80",
+    image: chickenBiriyaniImage.src,
   },
   {
     id: "mutton-biriyani",
