@@ -153,10 +153,14 @@ const currency = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 0,
 });
 
+const whatsappPhone = "918921633521";
+
 export function OrderMenu() {
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("All");
   const [cart, setCart] = useState<CartLine[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
+  const [isSharingLocation, setIsSharingLocation] = useState(false);
+  const [locationMessage, setLocationMessage] = useState("");
 
   const filteredMenu = useMemo(
     () =>
@@ -193,6 +197,46 @@ export function OrderMenu() {
             : line,
         )
         .filter((line) => line.quantity > 0),
+    );
+  }
+
+  function shareLocationOnWhatsApp() {
+    setLocationMessage("");
+
+    if (!window.isSecureContext || !navigator.geolocation) {
+      setLocationMessage("Location sharing requires a secure connection and a supported browser.");
+      return;
+    }
+
+    const whatsappWindow = window.open("about:blank", "_blank");
+    if (!whatsappWindow) {
+      setLocationMessage("Allow pop-ups to open WhatsApp and share your location.");
+      return;
+    }
+    whatsappWindow.opener = null;
+    setIsSharingLocation(true);
+    setLocationMessage("Waiting for location permission...");
+
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => {
+        const mapLink = `https://maps.google.com/?q=${coords.latitude},${coords.longitude}`;
+        const message = `Hi TASTORA, here is my current location: ${mapLink}`;
+        whatsappWindow.location.href = `https://wa.me/${whatsappPhone}?text=${encodeURIComponent(message)}`;
+        setIsSharingLocation(false);
+        setLocationMessage("WhatsApp is ready with your map link. Tap Send there to share it.");
+      },
+      (error) => {
+        whatsappWindow.close();
+        setIsSharingLocation(false);
+        setLocationMessage(
+          error.code === 1
+            ? "Location permission was denied. Allow location access in your browser and try again."
+            : error.code === 3
+              ? "Getting your location timed out. Please try again."
+              : "Your location is unavailable right now. Please try again.",
+        );
+      },
+      { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 },
     );
   }
 
@@ -480,6 +524,23 @@ export function OrderMenu() {
               <p className="cart-disclaimer">
                 Online checkout and order placement are not connected yet.
                 Prices shown are sample menu prices.
+              </p>
+              <button
+                className="location-share-button"
+                type="button"
+                onClick={shareLocationOnWhatsApp}
+                disabled={isSharingLocation}
+              >
+                {isSharingLocation
+                  ? "Getting your location..."
+                  : "Share my location on WhatsApp"}
+              </button>
+              <p
+                className="location-share-message"
+                role={locationMessage ? "status" : undefined}
+              >
+                {locationMessage ||
+                  "WhatsApp will open with a map link. Review it and tap Send to share."}
               </p>
               <button className="button-primary" type="button" disabled>
                 Online ordering coming soon
