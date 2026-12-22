@@ -208,12 +208,6 @@ export function OrderMenu() {
       return;
     }
 
-    const whatsappWindow = window.open("about:blank", "_blank");
-    if (!whatsappWindow) {
-      setLocationMessage("Allow pop-ups to open WhatsApp and share your location.");
-      return;
-    }
-    whatsappWindow.opener = null;
     setIsSharingLocation(true);
     setLocationMessage("Waiting for location permission...");
 
@@ -234,14 +228,12 @@ export function OrderMenu() {
                 "Please confirm availability and the final total. This is an order request, not a confirmed or paid order.",
               ].join("\n")
             : `Hi TASTORA, here is my current location: ${mapLink}`;
-        whatsappWindow.location.href = `https://wa.me/${whatsappPhone}?text=${encodeURIComponent(message)}`;
+        const whatsappUrl = `https://wa.me/${whatsappPhone}?text=${encodeURIComponent(message)}`;
         setIsSharingLocation(false);
-        setLocationMessage(
-          "WhatsApp is ready with your order and map link. Review it and tap Send there.",
-        );
+        setLocationMessage("Opening WhatsApp with your order and map link...");
+        window.location.assign(whatsappUrl);
       },
       (error) => {
-        whatsappWindow.close();
         setIsSharingLocation(false);
         setLocationMessage(
           error.code === 1
