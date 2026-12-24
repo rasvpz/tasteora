@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import chickenBiriyaniImage from "../images/chickenBiriyani.jpeg";
+import grilledFeastImage from "../images/GrilledFeast.png";
 import idlyImage from "../images/idly.jpeg";
 import puttuImage from "../images/puttu.jpeg";
 import vellappamImage from "../images/vellappam.jpeg";
@@ -357,7 +359,14 @@ export function OrderMenu() {
             </div>
             <p className="hero-note">FRESHLY PREPARED · FULL OF FLAVOUR · MADE WITH HEART</p>
           </div>
-          <div className="hero-art" role="img" aria-label="A freshly prepared biriyani">
+          <div className="hero-art">
+            <Image
+              alt="A platter of grilled meat, seafood, and vegetables"
+              className="hero-art-image"
+              loading="eager"
+              src={grilledFeastImage}
+              unoptimized
+            />
             <div className="hero-stamp">
               <strong>100%</strong>
               <span>Made with heart</span>

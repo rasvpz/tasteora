@@ -292,10 +292,7 @@ a {
 
 .hero-art {
   align-self: center;
-  background-color: #9c603b;
-  background-image: linear-gradient(90deg, rgba(16, 41, 31, 0.05), rgba(16, 41, 31, 0.02)), url("https://images.unsplash.com/photo-1563379091339-03246963d51a?auto=format&fit=crop&w=1250&q=85");
-  background-position: center;
-  background-size: cover;
+  background-color: #985e3a;
   border: 10px solid rgba(255, 255, 255, 0.11);
   border-radius: 48% 48% 44% 44%;
   box-shadow: 0 28px 80px rgba(0, 0, 0, 0.3);
@@ -308,6 +305,15 @@ a {
   transform: rotate(3deg);
   width: min(390px, 39vw);
   z-index: 1;
+}
+
+.hero-art-image {
+  border-radius: 42% 42% 39% 39%;
+  height: calc(100% - 20px);
+  inset: 10px;
+  object-fit: cover;
+  position: absolute;
+  width: calc(100% - 20px);
 }
 
 .hero-stamp {
