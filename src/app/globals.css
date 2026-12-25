@@ -67,6 +67,12 @@ a {
   gap: 10px;
 }
 
+.brand-logo {
+  display: block;
+  height: auto;
+  width: 128px;
+}
+
 .brand-mark {
   align-items: center;
   background: var(--gold);
@@ -938,6 +944,10 @@ a {
   .brand-tagline,
   .header-phone {
     display: none;
+  }
+
+  .brand-logo {
+    width: 105px;
   }
 
   .bag-button {

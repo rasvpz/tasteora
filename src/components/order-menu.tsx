@@ -11,6 +11,7 @@ import beefBiriyaniImage from "../images/beefBiriyani.jpeg";
 import fishBiriyaniImage from "../images/fishBiriyani.jpeg";
 import muttonBiriyaniImage from "../images/muttonBiriyany.jpeg";
 import muttonMaswayiImage from "../images/muttonMaswayi.jpeg";
+import tastoraLogoOrgToWebImage from "../images/tastoraLogoOrgToWeb.png";
 
 type Category = "Traditional" | "Biriyani" | "Mashwayi";
 
@@ -309,13 +310,13 @@ export function OrderMenu() {
       <CursorSmoke />
       <header className="site-header">
         <a className="brand" href="#home" aria-label="TASTORA home">
-          <span className="brand-mark" aria-hidden="true">
-            T
-          </span>
-          <span>
-            <span className="brand-name">TASTORA</span>
-            <span className="brand-tagline">Taste That Brings You Back</span>
-          </span>
+          <Image
+            alt=""
+            className="brand-logo"
+            loading="eager"
+            src={tastoraLogoOrgToWebImage}
+            unoptimized
+          />
         </a>
         <nav className="main-nav" aria-label="Main navigation">
           <a href="#home">Home</a>
