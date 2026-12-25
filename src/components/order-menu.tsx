@@ -7,6 +7,7 @@ import grilledFeastImage from "../images/GrilledFeast.png";
 import idlyImage from "../images/idly.jpeg";
 import puttuImage from "../images/puttu.jpeg";
 import vellappamImage from "../images/vellappam.jpeg";
+import beefBiriyaniImage from "../images/beefBiriyani.jpeg";
 
 type Category = "Traditional" | "Biriyani" | "Mashwayi";
 
@@ -129,9 +130,8 @@ const menu: MenuItem[] = [
     price: 240,
     prepTime: 25,
     vegetarian: false,
-    image:
-      "https://images.unsplash.com/photo-1563379091339-03246963d51a?auto=format&fit=crop&w=900&q=80",
-  },
+    image:beefBiriyaniImage.src,
+   },
   {
     id: "fish-biriyani",
     name: "Fish Biriyani",
