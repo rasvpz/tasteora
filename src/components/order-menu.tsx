@@ -173,7 +173,9 @@ const menu: MenuItem[] = [
     price: 320,
     prepTime: 30,
     vegetarian: false,
-    image: muttonMaswayiImage.src ,
+    image: 
+      "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80",
+
   },
 
   {
@@ -195,8 +197,7 @@ const menu: MenuItem[] = [
     price: 360,
     prepTime: 35,
     vegetarian: false,
-    image:
-      "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80",
+    image: muttonMaswayiImage.src ,
   },
 ];
 
