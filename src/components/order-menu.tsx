@@ -9,6 +9,7 @@ import puttuImage from "../images/puttu.jpeg";
 import vellappamImage from "../images/vellappam.jpeg";
 import beefBiriyaniImage from "../images/beefBiriyani.jpeg";
 import fishBiriyaniImage from "../images/fishBiriyani.jpeg";
+import muttonBiriyaniImage from "../images/muttonBiriyany.jpeg";
 
 type Category = "Traditional" | "Biriyani" | "Mashwayi";
 
@@ -161,8 +162,7 @@ const menu: MenuItem[] = [
     price: 290,
     prepTime: 30,
     vegetarian: false,
-    image:
-      "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=900&q=80",
+    image: muttonBiriyaniImage.src,
   },
   {
     id: "beef-mashwayi",
