@@ -10,6 +10,7 @@ import vellappamImage from "../images/vellappam.jpeg";
 import beefBiriyaniImage from "../images/beefBiriyani.jpeg";
 import fishBiriyaniImage from "../images/fishBiriyani.jpeg";
 import muttonBiriyaniImage from "../images/muttonBiriyany.jpeg";
+import muttonMaswayiImage from "../images/muttonMaswayi.jpeg";
 
 type Category = "Traditional" | "Biriyani" | "Mashwayi";
 
@@ -172,9 +173,9 @@ const menu: MenuItem[] = [
     price: 320,
     prepTime: 30,
     vegetarian: false,
-    image:
-      "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80",
+    image: muttonMaswayiImage.src ,
   },
+
   {
     id: "chicken-mashwayi",
     name: "Chicken Mashwayi",
