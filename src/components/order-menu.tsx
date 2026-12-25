@@ -8,6 +8,7 @@ import idlyImage from "../images/idly.jpeg";
 import puttuImage from "../images/puttu.jpeg";
 import vellappamImage from "../images/vellappam.jpeg";
 import beefBiriyaniImage from "../images/beefBiriyani.jpeg";
+import fishBiriyaniImage from "../images/fishBiriyani.jpeg";
 
 type Category = "Traditional" | "Biriyani" | "Mashwayi";
 
@@ -140,8 +141,7 @@ const menu: MenuItem[] = [
     price: 260,
     prepTime: 25,
     vegetarian: false,
-    image:
-      "https://images.unsplash.com/photo-1516684732162-798a0062be99?auto=format&fit=crop&w=900&q=80",
+    image: fishBiriyaniImage.src,
   },
   {
     id: "chicken-biriyani",
