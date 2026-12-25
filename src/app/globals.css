@@ -290,16 +290,82 @@ a {
   margin-top: 32px;
 }
 
-.hero-feast-image {
+.hero-feast-visual {
   align-self: center;
-  display: block;
   justify-self: end;
   margin-right: 1vw;
+  max-width: 100%;
+  position: relative;
+  width: min(390px, 39vw);
+  z-index: 1;
+}
+
+.hero-feast-image {
+  display: block;
   height: auto;
   max-width: 100%;
   object-fit: contain;
-  width: min(390px, 39vw);
-  z-index: 1;
+  width: 100%;
+}
+
+.hero-steam {
+  inset: 0;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, #000 58%, transparent 82%);
+  mask-image: linear-gradient(to top, #000 0%, #000 58%, transparent 82%);
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+}
+
+.cursor-smoke.hero-food-smoke {
+  animation: feast-smoke-rise 5.6s ease-in-out infinite;
+  background: radial-gradient(
+    ellipse,
+    rgba(255, 243, 220, 0.72) 0%,
+    rgba(239, 218, 185, 0.48) 42%,
+    transparent 74%
+  );
+  filter: blur(12px);
+  height: 76px;
+  mix-blend-mode: screen;
+  width: 76px;
+  will-change: opacity, transform;
+}
+
+.hero-food-smoke:nth-child(1) {
+  animation-delay: -0.3s;
+  left: 46%;
+  top: 67%;
+}
+
+.hero-food-smoke:nth-child(2) {
+  animation-delay: -1.2s;
+  height: 86px;
+  left: 50%;
+  top: 71%;
+  width: 86px;
+}
+
+.hero-food-smoke:nth-child(3) {
+  animation-delay: -2.1s;
+  height: 68px;
+  left: 54%;
+  top: 64%;
+  width: 68px;
+}
+
+.hero-food-smoke:nth-child(4) {
+  animation-delay: -3s;
+  left: 47%;
+  top: 61%;
+}
+
+.hero-food-smoke:nth-child(5) {
+  animation-delay: -3.9s;
+  height: 82px;
+  left: 53%;
+  top: 69%;
+  width: 82px;
 }
 
 .cursor-smoke-layer {
@@ -810,6 +876,43 @@ a {
   transform: none;
 }
 
+@keyframes feast-smoke-rise {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -12%) scale(0.6);
+  }
+
+  12% {
+    opacity: 0.16;
+    transform: translate(-52%, -24%) scale(0.78);
+  }
+
+  34% {
+    opacity: 0.48;
+    transform: translate(-45%, -48%) scale(1.1) rotate(4deg);
+  }
+
+  58% {
+    opacity: 0.62;
+    transform: translate(-56%, -78%) scale(1.5) rotate(-5deg);
+  }
+
+  78% {
+    opacity: 0.36;
+    transform: translate(-46%, -100%) scale(1.75) rotate(8deg);
+  }
+
+  92% {
+    opacity: 0.08;
+    transform: translate(-53%, -115%) scale(1.9) rotate(-5deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -120%) scale(2) rotate(5deg);
+  }
+}
+
 @media (max-width: 960px) {
   .main-nav {
     display: none;
@@ -853,7 +956,7 @@ a {
     font-size: clamp(50px, 14vw, 72px);
   }
 
-  .hero-feast-image {
+  .hero-feast-visual {
     align-self: center;
     margin: 42px 25px 0 0;
     width: min(78vw, 320px);
@@ -951,6 +1054,10 @@ a {
   }
 
   .cursor-smoke {
+    display: none;
+  }
+
+  .hero-steam {
     display: none;
   }
 }

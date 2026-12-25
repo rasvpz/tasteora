@@ -359,13 +359,22 @@ export function OrderMenu() {
             </div>
             <p className="hero-note">FRESHLY PREPARED · FULL OF FLAVOUR · MADE WITH HEART</p>
           </div>
-          <Image
-            alt="A platter of grilled meat, seafood, and vegetables"
-            className="hero-feast-image"
-            loading="eager"
-            src={grilledFeastImage}
-            unoptimized
-          />
+          <div className="hero-feast-visual">
+            <Image
+              alt="A platter of grilled meat, seafood, and vegetables"
+              className="hero-feast-image"
+              loading="eager"
+              src={grilledFeastImage}
+              unoptimized
+            />
+            <div className="hero-steam" aria-hidden="true">
+              <span className="cursor-smoke hero-food-smoke" />
+              <span className="cursor-smoke hero-food-smoke" />
+              <span className="cursor-smoke hero-food-smoke" />
+              <span className="cursor-smoke hero-food-smoke" />
+              <span className="cursor-smoke hero-food-smoke" />
+            </div>
+          </div>
         </section>
 
         <section className="highlights" aria-label="What makes us special">
